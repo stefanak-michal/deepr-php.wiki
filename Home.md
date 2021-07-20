@@ -10,7 +10,7 @@ $deepr->invokeQuery($collection, json_decode($json, true));
 print_r($collection->execute()); // output result (array)
 ```
 
-But what to do to make it work? Of course specification of objects is required if you want to use with Deepr. To create structure classes is required to work with `Deepr\components\Collection`, `Deepr\components\ILoadable` and `Deepr\components\Value`. You can structure files for [tests](https://github.com/stefanak-michal/deepr-php/tree/master/tests/classes).
+But what to do to make it work? Of course specification of objects is required if you want to use with Deepr. To create structure classes it is required to work with `Deepr\components\Collection`, `Deepr\components\ILoadable` and `Deepr\components\Value`. You can check structure files used in [tests](https://github.com/stefanak-michal/deepr-php/tree/master/tests/classes).
 
 ### Deepr\components\Collection
 
@@ -18,7 +18,7 @@ Structure classes has to extend this class. Every public property and public met
 
 ### Deepr\components\ILoadable
 
-If there is a need to get collection ("[]"), this interface has to be added to Collection. It contains function `load`.
+If there is a need to get collection ("[]"), this interface has to be added to Collection. It contains method `load`.
 
 ### Deepr\components\Value
 
