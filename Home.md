@@ -24,7 +24,7 @@ If there is a need to get collection ("[]"), this interface has to be added to C
 
 It is used internally to fill output values. Still it's available for client usage if you like.
 
-## Example
+## Tests structure sample explanation
 
 One of queries used in tests.
 
