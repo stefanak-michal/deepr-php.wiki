@@ -6,8 +6,8 @@ Usage is very simple. You just need instance of Deepr class and call method `inv
 $json = '<some json string>';
 $deepr = new Deepr();
 $collection = new Root();
-$deepr->invokeQuery($collection, json_decode($json, true));
-print_r($collection->execute()); // output result (array)
+$result = $deepr->invokeQuery($collection, json_decode($json, true));
+print_r($result);
 ```
 
 But what do I need to make it work on my data? Of course objects specification is required if you want to use with Deepr. To create structure classes it is required to extend/implement with `Deepr\components\Collection`, `Deepr\components\ILoadable` and `Deepr\components\Value`. You can check structure files used in [tests](https://github.com/stefanak-michal/deepr-php/tree/master/tests/classes). Root.php is entry file of structure.
