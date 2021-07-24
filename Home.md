@@ -67,3 +67,7 @@ Output:
   }
 }
 ```
+
+## Options
+
+Main nethod `invokeQuery` accepts argument with options. Check wiki page [[Options]] to see what is available.
