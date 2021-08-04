@@ -53,7 +53,8 @@ class Root extends Collection implements ILoadable
 ```
 
 ### Method invocation
-Invoke method with arguments. Method has return instance of IComponent.
+Invoke method with arguments. Method has to return instance of IComponent or null (void).  
+If methods return `null` further query processing is executed on current instance where was a method called.
 
 ```json
 {
