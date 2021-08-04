@@ -19,4 +19,4 @@ $result = $deepr->invokeQuery($root, $input, [
 ]);
 ```
 
-_Copied from phpunit tests_
+_To see more examples check phpunit tests._
