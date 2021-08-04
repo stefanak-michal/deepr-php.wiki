@@ -28,49 +28,9 @@ If there is a need to get collection ("[]"), this interface has to be added to C
 
 It is used internally to fill output values. Still it's available for client usage if you like.
 
-## Tests structure sample explanation
+## How is structure processed
 
-One of queries used in tests.
-
-Input with explanations as php comments (_json doesn't support comments_):
-
-```
-{
-  "movies": {                // it will get "Movies" instance through "Root->movies"
-    "[]": 20,                // get collection of "Movie" class, it executes "Movies->load" and gets 20th movie in collection
-    "=>": {                  // pass current collection to further processing (in this situation collection contains one Movie by requested ID)
-      "title": true,         // get for each movie "title" value to output (Movie->title)
-      "getActors=>actors": { // call method for each movie and put this new collection to output under key "actors" (Movie->getActors)
-        "()": [],            // this row marks previous row as method, it contains array of arguments passed to method (currently zero)
-        "name": true         // get for each person "name" value to output (Person->name)
-      }
-    }
-  }
-}
-```
-
-Output:
-```json
-{
-  "movies": {
-    "title": "Johnny Mnemonic",
-    "actors": [
-      {
-        "name": "Keanu Reeves"
-      },
-      {
-        "name": "Takeshi Kitano"
-      },
-      {
-        "name": "Dina Meyer"
-      },
-      {
-        "name": "Ice-T"
-      }
-    ]
-  }
-}
-```
+Check [[Deepr features]] wiki.
 
 ## Options
 
