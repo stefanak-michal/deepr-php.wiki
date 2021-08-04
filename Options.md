@@ -13,7 +13,9 @@ Options keys are available as constants in Deepr class.
 
 ```php
 $result = $deepr->invokeQuery($root, $input, [
-    $deepr::OPTION_SV_NS => "\\Deepr\\tests\\classes\\"
+    $deepr::OPTION_SV_NS => "\\Deepr\\tests\\classes\\",
+    $deepr::OPTION_IGNORE_KEYS => ["/^_/"],
+    $deepr::OPTION_ACCEPT_KEYS => ['_id']
 ]);
 ```
 
