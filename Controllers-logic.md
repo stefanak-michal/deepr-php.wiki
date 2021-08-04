@@ -119,7 +119,7 @@ class Movie extends \Deepr\components\Collection implements IController
 
     /**
      * Get movie by title
-     *
+     * 
      * Deepr call
      * <pre>
      * {
@@ -136,9 +136,8 @@ class Movie extends \Deepr\components\Collection implements IController
      *
      * @route /movie/%s
      * @param string $title
-     * @return Movie
      */
-    public function byTitle(string $title): Movie
+    public function byTitle(string $title)
     {
         $row = Database::getMovieByTitle(urldecode($title));
         if (!empty($row)) {
@@ -147,7 +146,6 @@ class Movie extends \Deepr\components\Collection implements IController
             $this->released = $row['released'];
             $this->tagline = $row['tagline'];
         }
-        return $this;
     }
 }
 ```
