@@ -1,4 +1,4 @@
-# What will this library do!
+# What it will do in PHP?
 
 ### Collection property
 Get public property named `movies` in provided collection and it expects value to be a collection instance or class name for it's instantiation.
