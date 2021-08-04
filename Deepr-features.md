@@ -74,7 +74,7 @@ class Root extends Collection
 ```
 
 ### Source values
-This will instantiate class and use it as a root for further query processing. You can use fully qualified class name or you can use [[Options]] to prefix namespace.
+This will instantiate class and use it as a root for further query processing. You can use fully qualified class name or you can use [[Options]] to prefix namespace. Arguments are translated by name to constructor (using Reflection).
 
 ```json
 {
