@@ -33,7 +33,7 @@ class Root extends Collection
 }
 ```
 
-### Collection
+### Get collection
 Get collection of children. Class has to implement ILoadable interface.
 
 ```json
