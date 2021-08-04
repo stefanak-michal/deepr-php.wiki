@@ -87,6 +87,16 @@ This will instantiate class and use it as a root for further query processing. Y
 ```
 
 ```php
+class Root extends Collection { }
+class Person extends Collection
+{
+  public $name;
+
+  public function __construct(int $id) {
+    $this->name = 'Carrie-Anne Moss';
+  }
+}
+
 $result = $deepr->invokeQuery(new Root(), json_decode($query, true));
 print_r($result); // Array ( [name] => Carrie-Anne Moss )
 ```
