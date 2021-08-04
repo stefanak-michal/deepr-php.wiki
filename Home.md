@@ -1,6 +1,6 @@
 # Deepr PHP implementation
 
-Usage is very simple. You just need instance of Deepr class and call method `invokeQuery`. Here is sample code:
+This library has very simple and straightforward usage. It has two main parts. First what you need is structure of accessible data and second is a instance of Deepr. Here is sample code:
 
 ```php
 $json = '<some json string>';
@@ -10,11 +10,15 @@ $result = $deepr->invokeQuery($collection, json_decode($json, true));
 print_r($result);
 ```
 
-But what do I need to make it work on my data? Of course objects specification is required if you want to use with Deepr. To create structure classes it is required to extend/implement with `Deepr\components\Collection`, `Deepr\components\ILoadable` and `Deepr\components\Value`. You can check structure files used in [tests](https://github.com/stefanak-michal/deepr-php/tree/master/tests/classes). Root.php is entry file of structure.
+## Structured data
+
+Objects specification is required if you want to use with Deepr. To create structure classes it is required to extend/implement with Deepr main components `Deepr\components\Collection`, `Deepr\components\ILoadable` and `Deepr\components\Value`.  
+You can check structure files used in [tests](https://github.com/stefanak-michal/deepr-php/tree/master/tests/classes). Root.php is entry file of structure.  
+Or you can find inspiration in [[Controllers logic]] wiki page.
 
 ### Deepr\components\Collection
 
-Structure classes has to extend this class. Every public property and public method (it has to return instance of Collection) are available for API calls.
+Structure classes has to extend this class. Every public property and public method (has to return instance of Collection) are available for API calls.
 
 ### Deepr\components\ILoadable
 
@@ -37,7 +41,7 @@ Input with explanations as php comments (_json doesn't support comments_):
     "=>": {                  // pass current collection to further processing (in this situation collection contains one Movie by requested ID)
       "title": true,         // get for each movie "title" value to output (Movie->title)
       "getActors=>actors": { // call method for each movie and put this new collection to output under key "actors" (Movie->getActors)
-        "()": [],            // this row marks row before as method, it contains array of arguments passed to method (currently zero)
+        "()": [],            // this row marks previous row as method, it contains array of arguments passed to method (currently zero)
         "name": true         // get for each person "name" value to output (Person->name)
       }
     }
