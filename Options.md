@@ -1,4 +1,4 @@
-Options keys are available as constants in Deepr class.
+Options keys are available as constants in Deepr class. You can find additional information in [official runtime](https://github.com/deeprjs/deepr/tree/master/packages/runtime).
 
 | Key | Description | Value type | Default value |
 | --- | --- | --- | --- |
