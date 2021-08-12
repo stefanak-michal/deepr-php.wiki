@@ -31,7 +31,7 @@ You can find inspiration in tests [Deserializer](https://github.com/stefanak-mic
 
 ## Serialization
 
-Result of `invokeQuery` has to formatted for output. You can use standard `json_encode` but if your query contains [nesting](https://github.com/deeprjs/deepr#targetkey-variant-nest), you have to do some post processing in this step.
+Result of `invokeQuery` has to be formatted for output. You can use standard `json_encode` but if your query contains [nesting](https://github.com/deeprjs/deepr#targetkey-variant-nest), you have to do some post processing in this step.
 
 You can find inspiration in tests [Serializer](https://github.com/stefanak-michal/deepr-php/blob/master/tests/classes/Serializer.php).
 
