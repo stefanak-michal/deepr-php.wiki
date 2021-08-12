@@ -48,7 +48,7 @@ class Root
 {
   public function __invoke(int $offset, ?int $length): array
   {
-    return [];
+    return array_slice($someArray, $offset, $length);
   }
 }
 ```
@@ -99,8 +99,8 @@ class Person
   }
 }
 
-//replace specification with class instance
 $query = json_decode($query, true);
+//replace specification with class instance
 $query['<='] = new {$query['<=']['_type']}($query['<=']['id']);
 $result = $deepr->invokeQuery(new Root(), $query);
 print_r($result); // Array ( [name] => Carrie-Anne Moss )
