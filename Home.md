@@ -4,29 +4,16 @@ This library has very simple and straightforward usage. It has two main parts. F
 
 ```php
 $json = '<some json string>';
+$query = json_decode($json, true);
+//deserialize input
+
 $deepr = new Deepr();
-$collection = new Root();
-$result = $deepr->invokeQuery($collection, json_decode($json, true));
+$root = new Root();
+$result = $deepr->invokeQuery($root, $query);
+
+//serialize output
 print_r($result);
 ```
-
-## Structured data
-
-Objects specification is required if you want to use with Deepr. To create structure classes it is required to extend/implement with Deepr main components `Deepr\components\Collection`, `Deepr\components\ILoadable` and `Deepr\components\Value`.  
-You can check structure files used in [tests](https://github.com/stefanak-michal/deepr-php/tree/master/tests/classes). Root.php is entry file of structure.  
-Or you can find inspiration in [[Controllers logic]] wiki page.
-
-### Deepr\components\Collection
-
-Structure classes has to extend this class. Every public property and public method (has to return instance of Collection) are available for API calls.
-
-### Deepr\components\ILoadable
-
-If there is a need to get collection ("[]"), this interface has to be added to Collection. It contains method `load`.
-
-### Deepr\components\Value
-
-It is used internally to fill output values. Still it's available for client usage if you like.
 
 ## How is query processed against structure
 
