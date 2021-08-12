@@ -22,14 +22,14 @@ Important part is to properly deserialize request query before calling `invokeQu
 This step should contains:
 
 - Instantiation of class by source value requests. [More info](https://github.com/stefanak-michal/deepr-php/wiki/Deepr-features#source-values)
-- Applying filter by accessibility. Every public method and property is available for Deepr. If you want to limit this, you have to take care of it this step.
+- Applying filter by accessibility. Every public method and property is available for Deepr. If you want to limit this, you have to implement it in this step.
 - Additional authorization by access rights. If authorizer isn't enough [[Options]].
 
 You can find inspiration in tests [Deserializer](https://github.com/stefanak-michal/deepr-php/blob/master/tests/classes/Deserializer.php).
 
 ## Serialization
 
-Result of `invokeQuery` has to formatted for output. You can use standard `json_encode` but if your query contains [nesting](https://github.com/deeprjs/deepr#targetkey-variant-nest), you have to take care of it in this step.
+Result of `invokeQuery` has to formatted for output. You can use standard `json_encode` but if your query contains [nesting](https://github.com/deeprjs/deepr#targetkey-variant-nest), you have to do some post processing in this step.
 
 You can find inspiration in tests [Serializer](https://github.com/stefanak-michal/deepr-php/blob/master/tests/classes/Serializer.php).
 
