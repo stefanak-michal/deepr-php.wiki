@@ -1,7 +1,7 @@
 # What it will do in PHP?
 
 ### Collection property
-Get public property named `movies` in provided collection and it expects value to be a collection instance or class name for it's instantiation.
+Get public property named `movies` in provided class and it expects value to be a class instance or class name for it's instantiation.
 
 ```json
 {
@@ -11,14 +11,14 @@ Get public property named `movies` in provided collection and it expects value t
 ```
 
 ```php
-class Root extends Collection
+class Root
 {
   public $movies = Movies::class;
 }
 ```
 
 ### Value property
-Get public property named `count` in provided collection. Value is returned to output.
+Get public property named `count` in provided class or value by key in array. Value is returned to output.
 
 ```json
 {
@@ -27,14 +27,15 @@ Get public property named `count` in provided collection. Value is returned to o
 ```
 
 ```php
-class Root extends Collection
+class Root
 {
   public $count = 5;
 }
 ```
 
 ### Get collection
-Get collection of children. Class has to implement ILoadable interface.
+Get collection of items from class or array.  
+Class has to callable as method which means it has to implement magic method `__invoke`.
 
 ```json
 {
@@ -43,39 +44,39 @@ Get collection of children. Class has to implement ILoadable interface.
 ```
 
 ```php
-class Root extends Collection implements ILoadable
+class Root
 {
-  public function load(int $offset, ?int $length): Collection
+  public function __invoke(int $offset, ?int $length): array
   {
-    return new Collection(); //example just returns empty collection
+    return [];
   }
 }
 ```
 
 ### Method invocation
-Invoke method with arguments. Method has to return instance of IComponent or null (void).  
-If method returns `null`, further query processing is executed on current class where was a method called.
+Invoke method with arguments.
 
 ```json
 {
-  "date": {
-    "()": []
+  "info": {
+    "()": [],
+    "date": true
   }
 }
 ```
 
 ```php
-class Root extends Collection
+class Root
 {
-  public function date(): IComponent
+  public function info(): array
   {
-    return new Value('2021-07-20');
+    return ['date' => '2021-07-20'];
   }
 }
 ```
 
 ### Source values
-This will instantiate class and use it as a root for further query processing. You can use fully qualified class name or you can use [[Options]] to prefix namespace. Arguments are translated by name to constructor (using Reflection).
+Query contains parameters by which instance of class has to be created by and has to placed into query instead of this parameters. This has to be done in deserialization before invokeQuery is called.
 
 ```json
 {
@@ -88,8 +89,8 @@ This will instantiate class and use it as a root for further query processing. Y
 ```
 
 ```php
-class Root extends Collection { }
-class Person extends Collection
+class Root {}
+class Person
 {
   public $name;
 
@@ -98,7 +99,10 @@ class Person extends Collection
   }
 }
 
-$result = $deepr->invokeQuery(new Root(), json_decode($query, true));
+//replace specification with class instance
+$query = json_decode($query, true);
+$query['<='] = new {$query['<=']['_type']}($query['<=']['id']);
+$result = $deepr->invokeQuery(new Root(), $query);
 print_r($result); // Array ( [name] => Carrie-Anne Moss )
 ```
 
@@ -111,11 +115,12 @@ Input with explanations as php comments (_json doesn't support comments_):
 ```
 {
   "movies": {                // it will get "Movies" instance through "Root->movies"
-    "[]": 20,                // get collection of "Movie" class, it executes "Movies->load" and gets 20th movie in collection
+    "[]": 20,                // get collection of "Movie" class, it executes "Movies->__invoke" and gets 20th movie in collection
     "=>": {                  // pass current collection to further processing (in this situation collection contains one Movie by requested ID)
       "title": true,         // get for each movie "title" value to output (Movie->title)
       "getActors=>actors": { // call method for each movie and put this new collection to output under key "actors" (Movie->getActors)
         "()": [],            // this row marks previous row as method, it contains array of arguments passed to method (currently zero)
+        "[]": [],            // get collection from method result
         "name": true         // get for each person "name" value to output (Person->name)
       }
     }
