@@ -7,8 +7,10 @@ $json = '<some json string>';
 $query = json_decode($json, true);
 //deserialize input
 
-$deepr = new Deepr();
+class Root { }
 $root = new Root();
+
+$deepr = new \Deepr\Deepr();
 $result = $deepr->invokeQuery($root, $query);
 
 //serialize output
